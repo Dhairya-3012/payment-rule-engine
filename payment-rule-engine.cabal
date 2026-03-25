@@ -1,0 +1,29 @@
+cabal-version:      3.0
+name:               payment-rule-engine
+version:            0.1.0.0
+synopsis:           A functional payment rule engine built in Haskell
+description:
+  A payment routing and fraud detection engine built using pure functions,
+  immutable data, and composable rule pipelines — inspired by functional-first
+  payment systems like Juspay.
+license:            MIT
+author:             Your Name
+maintainer:         your@email.com
+category:           Finance
+build-type:         Simple
+
+executable payment-rule-engine
+    main-is:          Main.hs
+    other-modules:    Types, Rules, Engine
+    hs-source-dirs:   src
+    default-language: Haskell2010
+    ghc-options:      -Wall
+    build-depends:    base >= 4.0 && < 5
+
+test-suite payment-rule-engine-tests
+    type:             exitcode-stdio-1.0
+    main-is:          TestMain.hs
+    other-modules:    Types, Rules, Engine, Tests
+    hs-source-dirs:   test, src
+    default-language: Haskell2010
+    build-depends:    base >= 4.0 && < 5
